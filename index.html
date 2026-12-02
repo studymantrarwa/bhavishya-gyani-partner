@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bhavishya Gyani — Partner Panel</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23ffc400'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0b0d;--panel:#1d1e22;--panel2:#232428;--line:#3d3d44;--text:#f7f4ee;--muted:#b9b5ad;--gold:#ffc400;--gold2:#e3a008;--green:#31b768;--red:#e94d58;--amber:#f6b73c;--shadow:0 18px 50px #00000088}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-size:15px;line-height:1.5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;background:radial-gradient(circle at 80% 0,#38300f 0,#101012 42%,#0b0b0d 100%);color:var(--text)}
+button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 18px;border-bottom:1px solid #33322e}
+.logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#ffc400,#c98f04);display:grid;place-items:center;font-size:26px;color:#241a02;box-shadow:0 0 28px #ffc4004d;flex:none}
+.brand b{font-size:21px;letter-spacing:.01em}
+.brand small{display:block;color:#d8c491;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.partner-badge{margin-left:2px;background:linear-gradient(135deg,#ffc400,#e0a400);color:#221a03;font-weight:800;font-size:11px;border-radius:99px;padding:5px 12px;letter-spacing:.06em}
+.top-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.langsel{border:1px solid #4a4636;background:#131315;color:#f7f2e4;border-radius:10px;padding:9px 10px;outline:none;min-height:42px}
+.btn{border:1px solid #55503e;background:#1e1f24;color:#f0ead8;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:750;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.15)}
+.btn-primary{background:linear-gradient(135deg,#ffc400,#e0a400);border-color:#ffd34d;color:#221a03}
+.btn-wa{background:#14532d;border-color:#22c55e;color:#bbf7d0}
+.btn-danger{background:#5f1a22;border-color:#a93649;color:#ffdce1}
+.panel{background:linear-gradient(145deg,#222328,#191a1d);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-top:16px}
+.panel-head{padding:17px 18px;border-bottom:1px solid #38372f}
+.panel-head h2{font-size:16px;margin:0}
+.panel-head p{font-size:12px;color:#a89f8c;margin:4px 0 0}
+.panel-body{padding:18px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:linear-gradient(145deg,#242529,#1a1b1f);border:1px solid var(--line);border-radius:15px;padding:16px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;right:-25px;top:-25px;background:#ffc40014}
+.stat-head{color:#c9c2b2;font-size:12px}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.stat small{color:#a19885}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.linkbox input{flex:1;min-width:230px}
+.input{border:1px solid #4a4636;background:#131315;color:#f7f2e4;border-radius:10px;padding:11px 12px;outline:none;min-height:42px;width:100%}
+.input:focus{border-color:#ffc400;box-shadow:0 0 0 3px #ffc4002b}
+label.flabel{display:block;font-size:12px;color:#c9c2b2;margin:12px 0 6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.table-wrap{overflow:auto}
+.table{width:100%;border-collapse:collapse;min-width:640px}
+.table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#b3a888;background:#1c1a13;text-align:left}
+.table th,.table td{padding:11px;border-bottom:1px solid #33322b;vertical-align:middle}
+.table td{font-size:13px;color:#ece7da}
+.table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:750}
+.pill.paid{background:#0c5137;color:#62e6aa}
+.pill.pending{background:#6a4b0d;color:#ffd36b}
+.pill.waiting{background:#2c2f36;color:#b9b5ad}
+.empty{text-align:center;padding:32px;color:#a39c8b}
+.toast{position:fixed;right:18px;bottom:18px;z-index:99;max-width:360px;padding:13px 16px;border-radius:12px;background:#22211c;border:1px solid #6b5d33;box-shadow:var(--shadow);display:none}
+.toast.show{display:block}.toast.ok{border-color:#31b768}.toast.err{border-color:#e94d58}
+.login-wrap{max-width:430px;margin:6vh auto 0}
+.hero{text-align:center;padding:10px 6px 2px}
+.hero .big-star{font-size:52px;color:var(--gold);text-shadow:0 0 34px #ffc40088}
+.hero h1{font-size:23px;margin:8px 0 4px}
+.hero p{color:#a89f8c;font-size:13px;margin:0}
+.err{color:#ff9ba5;font-size:13px;min-height:18px;margin-top:10px}
+.note{font-size:12px;color:#a89f8c}
+.hide{display:none!important}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.brand b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">✦</div>
+    <div class="brand"><b>Bhavishya Gyani</b><small>Partner Panel</small></div>
+    <span class="partner-badge">🤝 PARTNER</span>
+    <div class="top-right">
+      <select class="langsel" id="langSel" onchange="setLang(this.value)">
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+      </select>
+      <button class="btn btn-danger hide" id="logoutBtn" onclick="logout()">↪ <span data-t="logout"></span></button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginView" class="login-wrap hide">
+    <div class="hero"><div class="big-star">✦</div><h1 data-t="welcome"></h1><p data-t="welcomeSub"></p></div>
+    <div class="panel"><div class="panel-body">
+      <label class="flabel" data-t="email"></label>
+      <input class="input" id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com">
+      <label class="flabel" data-t="password"></label>
+      <input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+      <div class="err" id="loginErr"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="doLogin()">🔐 <span data-t="login"></span></button>
+      <p class="note" style="margin-top:14px" data-t="loginNote"></p>
+    </div></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashView" class="hide">
+    <div class="cards" id="statCards"></div>
+
+    <div class="panel"><div class="panel-head"><h2 data-t="yourLink"></h2><p data-t="yourLinkSub"></p></div>
+      <div class="panel-body">
+        <div class="linkbox">
+          <input class="input" id="refLink" readonly>
+          <button class="btn btn-primary" onclick="copyLink()">📋 <span data-t="copy"></span></button>
+          <button class="btn btn-wa" onclick="shareWhatsApp()">🟢 <span data-t="whatsapp"></span></button>
+        </div>
+        <p class="note" style="margin-top:10px"><span data-t="yourCode"></span>: <b id="refCode" style="color:var(--gold)"></b></p>
+      </div>
+    </div>
+
+    <div class="panel"><div class="panel-head"><h2 data-t="referrals"></h2><p data-t="referralsSub"></p></div>
+      <div class="table-wrap"><table class="table"><thead><tr>
+        <th data-t="thUser"></th><th data-t="thJoined"></th><th data-t="thRecharge"></th><th data-t="thCommission"></th><th data-t="thStatus"></th>
+      </tr></thead><tbody id="refBody"></tbody></table></div>
+    </div>
+
+    <div class="panel"><div class="panel-head"><h2 data-t="paymentDetails"></h2><p data-t="paymentSub"></p></div>
+      <div class="panel-body">
+        <div class="form-grid">
+          <div><label class="flabel" data-t="bankName"></label><input class="input" id="fBank"></div>
+          <div><label class="flabel" data-t="holder"></label><input class="input" id="fHolder"></div>
+          <div><label class="flabel" data-t="account"></label><input class="input" id="fAccount" inputmode="numeric"></div>
+          <div><label class="flabel" data-t="ifsc"></label><input class="input" id="fIfsc" style="text-transform:uppercase"></div>
+          <div><label class="flabel" data-t="upi"></label><input class="input" id="fUpi" placeholder="name@upi"></div>
+        </div>
+        <div class="err" id="payErr"></div>
+        <button class="btn btn-primary" style="margin-top:10px" onclick="savePayment()">💾 <span data-t="save"></span></button>
+      </div>
+    </div>
+
+    <div class="panel"><div class="panel-head"><h2 data-t="payouts"></h2><p data-t="payoutsSub"></p></div>
+      <div class="table-wrap"><table class="table"><thead><tr>
+        <th data-t="thDate"></th><th data-t="thAmount"></th><th data-t="thNote"></th>
+      </tr></thead><tbody id="payBody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================================
+// Bhavishya Gyani — Partner Panel (standalone site)
+// Talks to the MAIN platform API. Users register on the main site/app via
+// the referral link; this panel is only for partners (promoters/influencers).
+// ============================================================================
+const API_BASE = 'https://bhavishya-gyani.vercel.app';
+const $ = s => document.querySelector(s);
+const L = (hi, en) => { try { return (localStorage.getItem('bgLanguage') === 'en' && en) ? en : hi; } catch (e) { return hi; } };
+
+const T = {
+  logout:      () => L('लॉगआउट', 'Logout'),
+  welcome:     () => L('पार्टनर पैनल में स्वागत है', 'Welcome to the Partner Panel'),
+  welcomeSub:  () => L('अपने referral link से जुड़े users के पहले recharge पर 20% commission कमाएं।', 'Earn 20% commission on the first recharge of users who join with your referral link.'),
+  email:       () => L('Email', 'Email'),
+  password:    () => L('Password', 'Password'),
+  login:       () => L('लॉगिन करें', 'Login'),
+  loginNote:   () => L('Partner खाते केवल Bhavishya Gyani Admin द्वारा बनाए जाते हैं। खाता न हो तो कृपया Admin से संपर्क करें।', 'Partner accounts are created only by the Bhavishya Gyani Admin. If you do not have an account, please contact the Admin.'),
+  yourLink:    () => L('🔗 आपका Referral Link', '🔗 Your Referral Link'),
+  yourLinkSub: () => L('इस link को share करें — जो user इससे जुड़ेगा, उसके पहले wallet recharge पर आपको 20% commission मिलेगा।', 'Share this link — when a user joins through it, you earn 20% commission on their first wallet recharge.'),
+  copy:        () => L('Copy करें', 'Copy'),
+  whatsapp:    () => L('WhatsApp पर Share करें', 'Share on WhatsApp'),
+  yourCode:    () => L('आपका Referral Code', 'Your Referral Code'),
+  referrals:   () => L('👥 मेरे Referrals', '👥 My Referrals'),
+  referralsSub:() => L('आपके code से जुड़े users और उनकी commission स्थिति।', 'Users who joined with your code and their commission status.'),
+  thUser:      () => L('User', 'User'),
+  thJoined:    () => L('जुड़ने की तारीख', 'Joined'),
+  thRecharge:  () => L('पहला Recharge', 'First Recharge'),
+  thCommission:() => L('Commission (20%)', 'Commission (20%)'),
+  thStatus:    () => L('स्थिति', 'Status'),
+  paymentDetails: () => L('🏦 Payment Details', '🏦 Payment Details'),
+  paymentSub:  () => L('Commission का भुगतान इन्हीं details पर भेजा जाएगा — कृपया सही जानकारी भरें।', 'Your commission payout will be sent to these details — please fill them carefully.'),
+  bankName:    () => L('बैंक का नाम', 'Bank Name'),
+  holder:      () => L('खाताधारक का नाम *', 'Account Holder Name *'),
+  account:     () => L('खाता नंबर (Account Number)', 'Account Number'),
+  ifsc:        () => L('IFSC', 'IFSC'),
+  upi:         () => L('UPI ID', 'UPI ID'),
+  save:        () => L('Save करें', 'Save'),
+  payouts:     () => L('💸 Payout History', '💸 Payout History'),
+  payoutsSub:  () => L('आपको अब तक किए गए commission भुगतान।', 'Commission payments made to you so far.'),
+  thDate:      () => L('तारीख', 'Date'),
+  thAmount:    () => L('राशि', 'Amount'),
+  thNote:      () => L('Note', 'Note'),
+  stReferrals: () => L('कुल Referrals', 'Total Referrals'),
+  stConverted: () => L('पहला Recharge किया', 'First Recharge Done'),
+  stEarned:    () => L('कुल कमाई', 'Total Earned'),
+  stPending:   () => L('Pending (मिलना बाकी)', 'Pending'),
+  stPaid:      () => L('भुगतान हो गया', 'Paid'),
+  waiting:     () => L('पहला recharge बाकी', 'Waiting for first recharge'),
+  pending:     () => L('Pending', 'Pending'),
+  paid:        () => L('भुगतान हो गया', 'Paid'),
+  noReferrals: () => L('अभी कोई referral नहीं है। अपना link share करें!', 'No referrals yet. Share your link!'),
+  noPayouts:   () => L('अभी कोई payout नहीं हुआ है।', 'No payouts yet.'),
+  copied:      () => L('Link copy हो गया ✓', 'Link copied ✓'),
+  saved:       () => L('Payment details save हो गए ✓', 'Payment details saved ✓'),
+  shareText:   () => L('🔮 भविष्य ज्ञानी — मुफ़्त कुंडली, ज्योतिषी से लाइव चैट व कॉल! मेरे link से जुड़ें: ', '🔮 Bhavishya Gyani — free Kundli, live chat & call with astrologers! Join with my link: ')
+};
+
+let token = localStorage.getItem('bgPartnerToken') || '';
+let dash = null;
+
+function applyStaticText() {
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.getAttribute('data-t'); if (T[k]) el.textContent = T[k](); });
+  $('#langSel').value = (() => { try { return localStorage.getItem('bgLanguage') === 'en' ? 'en' : 'hi'; } catch (e) { return 'hi'; } })();
+}
+function setLang(v) { try { localStorage.setItem('bgLanguage', v); } catch (e) {} applyStaticText(); if (dash) renderDashboard(); }
+function toast(msg, type = 'ok') { const e = $('#toast'); e.textContent = msg; e.className = 'toast show ' + type; clearTimeout(window._toast); window._toast = setTimeout(() => e.className = 'toast', 3500); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+function inr(n) { const v = Number(n); return '₹' + (Number.isFinite(v) ? v : 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmtDate(v) { if (!v) return '—'; const d = new Date(v); return isNaN(d.getTime()) ? '—' : d.toLocaleString(); }
+
+async function api(action, body = {}) {
+  const r = await fetch(API_BASE + '/api/partner', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    body: JSON.stringify({ action, ...body })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(j.error || ('Request failed (' + r.status + ')'));
+  return j;
+}
+
+async function doLogin() {
+  const email = $('#loginEmail').value.trim(), password = $('#loginPassword').value;
+  $('#loginErr').textContent = '';
+  if (!email || !password) { $('#loginErr').textContent = L('Email और password डालें।', 'Enter your email and password.'); return; }
+  try {
+    const x = await api('login', { email, password });
+    token = x.token; localStorage.setItem('bgPartnerToken', token);
+    await loadDashboard();
+  } catch (e) { $('#loginErr').textContent = e.message; }
+}
+
+async function loadDashboard() {
+  try {
+    dash = await api('dashboard');
+    renderDashboard();
+    $('#loginView').classList.add('hide');
+    $('#dashView').classList.remove('hide');
+    $('#logoutBtn').classList.remove('hide');
+  } catch (e) {
+    token = ''; localStorage.removeItem('bgPartnerToken'); dash = null;
+    $('#dashView').classList.add('hide');
+    $('#logoutBtn').classList.add('hide');
+    $('#loginView').classList.remove('hide');
+  }
+}
+
+function renderDashboard() {
+  if (!dash) return;
+  const s = dash.stats || {}, p = dash.partner || {};
+  const card = (label, value) => `<div class="stat"><div class="stat-head">${esc(label)}</div><strong>${esc(value)}</strong></div>`;
+  $('#statCards').innerHTML =
+    card(T.stReferrals(), s.total_referrals || 0) +
+    card(T.stConverted(), s.converted || 0) +
+    card(T.stEarned(), inr(s.total_earned || 0)) +
+    card(T.stPending(), inr(s.pending_amount || 0)) +
+    card(T.stPaid(), inr(s.paid_amount || 0));
+  $('#refLink').value = dash.referral_link || '';
+  $('#refCode').textContent = dash.referral_code || p.referral_code || '';
+  const refs = dash.referrals || [];
+  $('#refBody').innerHTML = refs.length ? refs.map(r => {
+    const st = r.commission_status === 'paid' ? `<span class="pill paid">✓ ${esc(T.paid())}</span>`
+      : r.commission_status === 'pending' ? `<span class="pill pending">● ${esc(T.pending())}</span>`
+      : `<span class="pill waiting">${esc(T.waiting())}</span>`;
+    return `<tr><td>${esc(r.user_name || 'User')}</td><td>${esc(fmtDate(r.joined_at))}</td><td>${r.first_recharge_amount === null || r.first_recharge_amount === undefined ? '—' : inr(r.first_recharge_amount)}</td><td>${r.commission_amount === null || r.commission_amount === undefined ? '—' : inr(r.commission_amount)}</td><td>${st}</td></tr>`;
+  }).join('') : `<tr><td colspan="5"><div class="empty">${esc(T.noReferrals())}</div></td></tr>`;
+  $('#fBank').value = p.bank_name || '';
+  $('#fHolder').value = p.account_holder || '';
+  $('#fAccount').value = p.account_number || '';
+  $('#fIfsc').value = p.ifsc || '';
+  $('#fUpi').value = p.upi_id || '';
+  const pays = dash.payouts || [];
+  $('#payBody').innerHTML = pays.length ? pays.map(x => `<tr><td>${esc(fmtDate(x.created_at))}</td><td>${inr(x.amount)}</td><td>${esc(x.note || '')}</td></tr>`).join('')
+    : `<tr><td colspan="3"><div class="empty">${esc(T.noPayouts())}</div></td></tr>`;
+}
+
+function copyLink() {
+  const el = $('#refLink'); el.select(); el.setSelectionRange(0, 99999);
+  const done = () => toast(T.copied());
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(done).catch(() => { document.execCommand('copy'); done(); });
+  else { document.execCommand('copy'); done(); }
+}
+function shareWhatsApp() {
+  const text = encodeURIComponent(T.shareText() + ($('#refLink').value || ''));
+  window.open('https://wa.me/?text=' + text, '_blank');
+}
+async function savePayment() {
+  $('#payErr').textContent = '';
+  try {
+    const x = await api('save-payment', {
+      bank_name: $('#fBank').value, account_holder: $('#fHolder').value,
+      account_number: $('#fAccount').value, ifsc: $('#fIfsc').value, upi_id: $('#fUpi').value
+    });
+    if (dash) dash.partner = x.partner;
+    toast(T.saved());
+  } catch (e) { $('#payErr').textContent = e.message; }
+}
+function logout() { token = ''; dash = null; localStorage.removeItem('bgPartnerToken'); location.reload(); }
+$('#loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+applyStaticText();
+if (token) loadDashboard(); else $('#loginView').classList.remove('hide');
+</script>
+</body>
+</html>
