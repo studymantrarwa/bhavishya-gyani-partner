@@ -92,6 +92,25 @@ label.flabel{display:block;font-size:12px;color:#c9c2b2;margin:12px 0 6px}
       <div class="err" id="loginErr"></div>
       <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="doLogin()">🔐 <span data-t="login"></span></button>
       <p class="note" style="margin-top:14px" data-t="loginNote"></p>
+      <p class="note" style="margin-top:10px;text-align:center"><a href="#" onclick="showSignup();return false" style="color:var(--gold);font-weight:700" data-t="signupSwitch"></a></p>
+    </div></div>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signupView" class="login-wrap hide">
+    <div class="hero"><div class="big-star">✦</div><h1 data-t="signupHead"></h1><p data-t="signupSub"></p></div>
+    <div class="panel"><div class="panel-body">
+      <label class="flabel" data-t="name"></label>
+      <input class="input" id="suName" type="text" autocomplete="name">
+      <label class="flabel" data-t="email"></label>
+      <input class="input" id="suEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label class="flabel" data-t="phone"></label>
+      <input class="input" id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile">
+      <label class="flabel" data-t="password"></label>
+      <input class="input" id="suPassword" type="password" autocomplete="new-password" placeholder="••••••••">
+      <div class="err" id="signupErr"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="doSignup()">📝 <span data-t="signup"></span></button>
+      <p class="note" style="margin-top:14px;text-align:center"><a href="#" onclick="showLogin();return false" style="color:var(--gold);font-weight:700" data-t="haveAccount"></a></p>
     </div></div>
   </div>
 
@@ -107,6 +126,7 @@ label.flabel{display:block;font-size:12px;color:#c9c2b2;margin:12px 0 6px}
           <button class="btn btn-wa" onclick="shareWhatsApp()">🟢 <span data-t="whatsapp"></span></button>
         </div>
         <p class="note" style="margin-top:10px"><span data-t="yourCode"></span>: <b id="refCode" style="color:var(--gold)"></b></p>
+        <p class="note" style="margin-top:6px" id="earnRateNote"></p>
       </div>
     </div>
 
@@ -149,16 +169,29 @@ const API_BASE = 'https://bhavishya-gyani.vercel.app';
 const $ = s => document.querySelector(s);
 const L = (hi, en) => { try { return (localStorage.getItem('bgLanguage') === 'en' && en) ? en : hi; } catch (e) { return hi; } };
 
+// Current partner commission % — refreshed from the dashboard API response
+// (Admin-set on the main platform); 20 is only the pre-login fallback.
+let commissionPercent = 20;
+
 const T = {
   logout:      () => L('लॉगआउट', 'Logout'),
   welcome:     () => L('पार्टनर पैनल में स्वागत है', 'Welcome to the Partner Panel'),
-  welcomeSub:  () => L('अपने referral link से जुड़े users के पहले recharge पर 20% commission कमाएं।', 'Earn 20% commission on the first recharge of users who join with your referral link.'),
+  welcomeSub:  () => L('अपने referral link से जुड़े users के पहले recharge पर ' + commissionPercent + '% commission कमाएं।', 'Earn ' + commissionPercent + '% commission on the first recharge of users who join with your referral link.'),
   email:       () => L('Email', 'Email'),
   password:    () => L('Password', 'Password'),
+  name:        () => L('पूरा नाम', 'Full Name'),
+  phone:       () => L('Mobile नंबर', 'Mobile Number'),
   login:       () => L('लॉगिन करें', 'Login'),
-  loginNote:   () => L('Partner खाते केवल Bhavishya Gyani Admin द्वारा बनाए जाते हैं। खाता न हो तो कृपया Admin से संपर्क करें।', 'Partner accounts are created only by the Bhavishya Gyani Admin. If you do not have an account, please contact the Admin.'),
+  loginNote:   () => L('Partner खाता बनाने के लिए नीचे Sign Up करें — खाता Admin की approval के बाद चालू होगा और तभी login होगा।', 'To create a partner account, sign up below — the account becomes active after Admin approval, and only then can you log in.'),
+  signup:      () => L('साइन अप करें', 'Sign Up'),
+  signupHead:  () => L('नया Partner खाता बनाएं', 'Create a New Partner Account'),
+  signupSub:   () => L('अपनी details भरें — Admin approval के बाद आप login कर पाएंगे और आपका referral code चालू हो जाएगा।', 'Fill in your details — after Admin approval you will be able to log in and your referral code will become active.'),
+  signupSwitch:() => L('नया पार्टनर? साइन अप करें', 'New partner? Sign Up'),
+  haveAccount: () => L('पहले से खाता है? लॉगिन करें', 'Already have an account? Login'),
+  signupDone:  () => L('साइन अप पूरा हो गया ✓ Admin approval के बाद आप login कर पाएंगे।', 'Sign up complete ✓ You will be able to log in after Admin approval.'),
+  earnRate:    (pct) => L('आप अपने code से जुड़ने वाले हर user के पहले recharge का ' + pct + '% कमाते हैं।', 'You earn ' + pct + '% of the first recharge of every user who joins with your code.'),
   yourLink:    () => L('🔗 आपका Referral Link', '🔗 Your Referral Link'),
-  yourLinkSub: () => L('इस link को share करें — जो user इससे जुड़ेगा, उसके पहले wallet recharge पर आपको 20% commission मिलेगा।', 'Share this link — when a user joins through it, you earn 20% commission on their first wallet recharge.'),
+  yourLinkSub: () => L('इस link को share करें — जो user इससे जुड़ेगा, उसके पहले wallet recharge पर आपको ' + commissionPercent + '% commission मिलेगा।', 'Share this link — when a user joins through it, you earn ' + commissionPercent + '% commission on their first wallet recharge.'),
   copy:        () => L('Copy करें', 'Copy'),
   whatsapp:    () => L('WhatsApp पर Share करें', 'Share on WhatsApp'),
   yourCode:    () => L('आपका Referral Code', 'Your Referral Code'),
@@ -167,7 +200,7 @@ const T = {
   thUser:      () => L('User', 'User'),
   thJoined:    () => L('जुड़ने की तारीख', 'Joined'),
   thRecharge:  () => L('पहला Recharge', 'First Recharge'),
-  thCommission:() => L('Commission (20%)', 'Commission (20%)'),
+  thCommission:() => L('Commission (' + commissionPercent + '%)', 'Commission (' + commissionPercent + '%)'),
   thStatus:    () => L('स्थिति', 'Status'),
   paymentDetails: () => L('🏦 Payment Details', '🏦 Payment Details'),
   paymentSub:  () => L('Commission का भुगतान इन्हीं details पर भेजा जाएगा — कृपया सही जानकारी भरें।', 'Your commission payout will be sent to these details — please fill them carefully.'),
@@ -232,16 +265,34 @@ async function doLogin() {
   } catch (e) { $('#loginErr').textContent = e.message; }
 }
 
+function showSignup() { $('#loginView').classList.add('hide'); $('#signupView').classList.remove('hide'); }
+function showLogin() { $('#signupView').classList.add('hide'); $('#loginView').classList.remove('hide'); }
+
+async function doSignup() {
+  const name = $('#suName').value.trim(), email = $('#suEmail').value.trim(), phone = $('#suPhone').value.trim(), password = $('#suPassword').value;
+  $('#signupErr').textContent = '';
+  if (!name || !email || !phone || !password) { $('#signupErr').textContent = L('सभी details भरें — नाम, email, mobile नंबर और password आवश्यक हैं।', 'Fill in all the details — name, email, mobile number and password are required.'); return; }
+  try {
+    await api('signup', { name, email, phone, password });
+    toast(T.signupDone());
+    $('#suPassword').value = '';
+    showLogin();
+  } catch (e) { $('#signupErr').textContent = e.message; }
+}
+
 async function loadDashboard() {
   try {
     dash = await api('dashboard');
+    commissionPercent = (dash && dash.commission_percent != null && isFinite(Number(dash.commission_percent))) ? Number(dash.commission_percent) : 20;
     renderDashboard();
     $('#loginView').classList.add('hide');
+    $('#signupView').classList.add('hide');
     $('#dashView').classList.remove('hide');
     $('#logoutBtn').classList.remove('hide');
   } catch (e) {
     token = ''; localStorage.removeItem('bgPartnerToken'); dash = null;
     $('#dashView').classList.add('hide');
+    $('#signupView').classList.add('hide');
     $('#logoutBtn').classList.add('hide');
     $('#loginView').classList.remove('hide');
   }
@@ -259,6 +310,8 @@ function renderDashboard() {
     card(T.stPaid(), inr(s.paid_amount || 0));
   $('#refLink').value = dash.referral_link || '';
   $('#refCode').textContent = dash.referral_code || p.referral_code || '';
+  $('#earnRateNote').textContent = T.earnRate(commissionPercent);
+  applyStaticText();
   const refs = dash.referrals || [];
   $('#refBody').innerHTML = refs.length ? refs.map(r => {
     const st = r.commission_status === 'paid' ? `<span class="pill paid">✓ ${esc(T.paid())}</span>`
@@ -299,6 +352,7 @@ async function savePayment() {
 }
 function logout() { token = ''; dash = null; localStorage.removeItem('bgPartnerToken'); location.reload(); }
 $('#loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+$('#suPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doSignup(); });
 
 applyStaticText();
 if (token) loadDashboard(); else $('#loginView').classList.remove('hide');
